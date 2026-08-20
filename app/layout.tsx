@@ -38,7 +38,6 @@ export default function RootLayout({
       lang="en"
       className={`${orbitron.variable} ${poppins.variable} h-full antialiased scroll-smooth`}
       data-theme="dark"
-      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] selection:bg-[#075F5C] selection:text-[#FFF1B8] transition-colors duration-500 font-sans">
         <ThemeProvider>{children}</ThemeProvider>
