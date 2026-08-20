@@ -240,7 +240,7 @@ export default function Hero() {
                                   style={{
                                     borderColor: config.subPanelBorder,
                                   }}
-                                  className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-black/20 backdrop-blur-md border opacity-90"
+                                  className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-black/20 backdrop-blur-md border opacity-90 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_12px_currentColor] hover:opacity-100"
                                 >
                                   {skill}
                                 </span>
@@ -255,8 +255,7 @@ export default function Hero() {
                               backgroundColor: config.buttonBg,
                               color: config.buttonText,
                             }}
-                            className="inline-flex items-center justify-between w-full px-5 py-3 rounded-xl font-orbitron font-bold text-xs lg:text-sm tracking-wider uppercase transition-all duration-200 group shadow-md hover:brightness-110"
-                          >
+                            className="inline-flex items-center justify-between w-full px-5 py-3 rounded-xl font-orbitron font-bold text-xs lg:text-sm tracking-wider uppercase transition-all duration-300 group shadow-md hover:brightness-110 hover:shadow-[0_0_20px_currentColor] hover:-translate-y-0.5"                          >
                             <span>GET IN TOUCH WITH TEAM</span>
                             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                           </a>
