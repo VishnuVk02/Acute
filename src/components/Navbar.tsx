@@ -18,9 +18,11 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+  const [mounted, setMounted] = useState(true);
   const { theme, setTheme, toggleTheme } = useTheme();
 
   useEffect(() => {
+    // setMounted(true);
     const handleScroll = () => {
       if (window.scrollY > 30) {
         setScrolled(true);
@@ -45,6 +47,8 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const currentTheme = mounted ? theme : "dark";
+
   const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
     const element = document.querySelector(href);
@@ -58,8 +62,8 @@ export default function Navbar() {
   };
 
   const getThemeIcon = () => {
-    if (theme === "dark") return <Moon size={16} className="text-[#21F1A8]" />;
-    if (theme === "light") return <Sun size={16} className="text-amber-500" />;
+    if (currentTheme === "dark") return <Moon size={16} className="text-[#21F1A8]" />;
+    if (currentTheme === "light") return <Sun size={16} className="text-amber-500" />;
     return <Zap size={16} className="text-cyan-400" />;
   };
 
@@ -122,11 +126,12 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <button
               onClick={toggleTheme}
-              title={`Current Theme: ${theme.toUpperCase()} (Click to toggle)`}
+              title={`Current Theme: ${currentTheme.toUpperCase()} (Click to toggle)`}
               className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center gap-2 font-orbitron text-[11px] font-bold text-[var(--text-main)] transition-all duration-200 shadow-sm"
+              suppressHydrationWarning
             >
               {getThemeIcon()}
-              <span className="hidden sm:inline capitalize">{theme}</span>
+              <span className="hidden sm:inline capitalize" suppressHydrationWarning>{currentTheme}</span>
             </button>
 
             {/* Mobile Menu Toggle Button */}
