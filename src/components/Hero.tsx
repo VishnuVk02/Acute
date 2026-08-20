@@ -10,36 +10,62 @@ import gsap from "gsap";
 const CARD_CONFIGS = [
   {
     // Card 1: Vishnu Kumar
+    // bg: "#171717",
+    // textColor: "#21F1A8",
+    // glowColor: "rgba(33, 241, 168, 0.35)",
+    // subPanelBg: "rgba(0, 0, 0, 0.55)",
+    // subPanelBorder: "rgba(33, 241, 168, 0.25)",
+    // badgeBg: "rgba(33, 241, 168, 0.15)",
+    // buttonBg: "#21F1A8",
+    // buttonText: "#171717",
     bg: "#171717",
     textColor: "#21F1A8",
-    glowColor: "rgba(33, 241, 168, 0.35)",
-    subPanelBg: "rgba(0, 0, 0, 0.55)",
-    subPanelBorder: "rgba(33, 241, 168, 0.25)",
-    badgeBg: "rgba(33, 241, 168, 0.15)",
+    glowColor: "rgba(33, 241, 168, 0.32)",
+    subPanelBg: "rgba(0, 0, 0, 0.58)",
+    subPanelBorder: "rgba(33, 241, 168, 0.28)",
+    badgeBg: "rgba(33, 241, 168, 0.12)",
     buttonBg: "#21F1A8",
     buttonText: "#171717",
   },
   {
     // Card 2: Sathish T
-    bg: "#E4FD97",
-    textColor: "#2D3E2C",
-    glowColor: "rgba(45, 62, 44, 0.35)",
-    subPanelBg: "rgba(255, 255, 255, 0.55)",
-    subPanelBorder: "rgba(45, 62, 44, 0.25)",
-    badgeBg: "rgba(45, 62, 44, 0.15)",
-    buttonBg: "#2D3E2C",
-    buttonText: "#E4FD97",
+    // bg: "#E4FD97",
+    // textColor: "#2D3E2C",
+    // //glowColor: "rgba(45, 62, 44, 0.35)",
+    // glowColor: "rgba(45, 62, 44, 0.28)",
+    // subPanelBg: "rgba(255, 255, 255, 0.55)",
+    // subPanelBorder: "rgba(45, 62, 44, 0.25)",
+    // badgeBg: "rgba(45, 62, 44, 0.15)",
+    // buttonBg: "#2D3E2C",
+    // buttonText: "#E4FD97",
+    // Card 2: Sathish T - BLUE
+    bg: "#171C24",
+    textColor: "#60A5FA",
+    glowColor: "rgba(96, 165, 250, 0.32)",
+    subPanelBg: "rgba(0, 0, 0, 0.58)",
+    subPanelBorder: "rgba(96, 165, 250, 0.28)",
+    badgeBg: "rgba(96, 165, 250, 0.12)",
+    buttonBg: "#60A5FA",
+    buttonText: "#111827",
   },
   {
     // Card 3: Alex Morgan
-    bg: "#FFC6A8",
-    textColor: "#741A2F",
-    glowColor: "rgba(116, 26, 47, 0.35)",
-    subPanelBg: "rgba(255, 255, 255, 0.55)",
-    subPanelBorder: "rgba(116, 26, 47, 0.25)",
-    badgeBg: "rgba(116, 26, 47, 0.15)",
-    buttonBg: "#741A2F",
-    buttonText: "#FFC6A8",
+    // bg: "#FFC6A8",
+    // textColor: "#741A2F",
+    // glowColor: "rgba(116, 26, 47, 0.35)",
+    // subPanelBg: "rgba(255, 255, 255, 0.55)",
+    // subPanelBorder: "rgba(116, 26, 47, 0.25)",
+    // badgeBg: "rgba(116, 26, 47, 0.15)",
+    // buttonBg: "#741A2F",
+    // buttonText: "#FFC6A8",
+    bg: "#211A27",
+    textColor: "#C084FC",
+    glowColor: "rgba(192, 132, 252, 0.32)",
+    subPanelBg: "rgba(0, 0, 0, 0.58)",
+    subPanelBorder: "rgba(192, 132, 252, 0.28)",
+    badgeBg: "rgba(192, 132, 252, 0.12)",
+    buttonBg: "#C084FC",
+    buttonText: "#1F1328",
   },
 ];
 
@@ -98,11 +124,25 @@ export default function Hero() {
                 style={{
                   backgroundColor: config.bg,
                   color: config.textColor,
+
+                  // Clean border
+                  borderColor: isActive
+                    ? config.textColor
+                    : "rgba(255, 255, 255, 0.12)",
+
+                  // Soft professional shadow
                   boxShadow: isActive
-                    ? `0 24px 60px -12px ${config.glowColor}, 0 0 0 2px ${config.glowColor}`
-                    : "0 8px 24px rgba(0, 0, 0, 0.15)",
+                    ? `
+      0 20px 40px rgba(0, 0, 0, 0.35),
+      0 8px 20px ${config.glowColor},
+      0 0 35px rgba(33, 241, 168, 0.12)
+    `
+                    : `
+      0 10px 25px rgba(0, 0, 0, 0.20),
+      0 2px 8px rgba(0, 0, 0, 0.12)
+    `,
                 }}
-                className={`hero-card-item relative h-full rounded-3xl md:rounded-[36px] overflow-hidden cursor-pointer backdrop-blur-xl border border-white/15 transition-all duration-700 ${isActive
+                className={`hero-card-item relative h-full rounded-3xl md:rounded-[36px] overflow-hidden cursor-pointer backdrop-blur-xl border transition-all duration-700 ${isActive
                   ? "flex-1 md:flex-[3.2] w-full"
                   : "flex-1 md:flex-[1.4] hover:opacity-95 px-0"
                   }`}
@@ -134,7 +174,11 @@ export default function Hero() {
                           initial={{ y: -10, opacity: 0 }}
                           animate={{ y: 0, opacity: 1 }}
                           transition={{ delay: 0.1, duration: 0.4 }}
-                          style={{ color: config.textColor }}
+                          style={{ color: config.textColor,
+                            textShadow: `0 0 8px ${config.glowColor},
+                                        0 0 18px ${config.glowColor},
+                                        0 4px 10px rgba(0, 0, 0, 0.45)`,
+                           }}
                           className="font-orbitron font-black text-3xl sm:text-4xl lg:text-5xl xl:text-6xl tracking-widest uppercase leading-tight drop-shadow-[0_6px_16px_rgba(0,0,0,0.7)] text-center"
                         >
                           {character.name}
@@ -144,7 +188,7 @@ export default function Hero() {
                       {/* Split Grid Layout - Bigger Coloured Image */}
                       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-end flex-1 h-full overflow-hidden pb-0">
                         {/* Left: Scaled Coloured Image Sitting Flush on Bottom */}
-                        <div className="md:col-span-6 flex justify-center items-end relative h-full w-full overflow-hidden pb-0 mb-0">
+                        <div className="md:col-span-6 flex justify-center items-end relative h-full w-full overflow-visible pb-0 mb-0">
                           <div className="relative z-10 flex justify-center items-end w-full h-full pb-0 mb-0">
                             <Image
                               src={character.colouredImg}
@@ -153,7 +197,10 @@ export default function Hero() {
                               height={800}
                               priority
                               style={{ transition: "none" }}
-                              className="object-contain object-bottom h-[64vh] min-h-[560px] max-h-[580px] w-auto scale-115 origin-bottom filter drop-shadow-2xl align-bottom mb-0 translate-y-1"
+                              // className="object-contain object-bottom h-[58vh] min-h-[500px] max-h-[560px] w-auto scale-100 origin-bottom filter drop-shadow-2xl align-bottom mb-0"
+                            className={`object-contain object-bottom h-[58vh] min-h-[500px] max-h-[560px] w-auto origin-bottom filter drop-shadow-2xl align-bottom mb-0 ${
+  index === 1 ? "scale-[1.10]" : "scale-100"
+}`}
                             />
                           </div>
                         </div>
@@ -168,7 +215,7 @@ export default function Hero() {
                             borderColor: config.subPanelBorder,
                             color: config.textColor,
                           }}
-                          className="md:col-span-6 backdrop-blur-2xl border rounded-3xl p-5 lg:p-6 flex flex-col justify-between mb-4 shadow-xl"
+                          className="md:col-span-6 self-center backdrop-blur-2xl border rounded-3xl p-5 lg:p-6 flex flex-col justify-between h-fit max-h-[60vh] shadow-[0_18px_35px_rgba(45,62,44,0.20)]"
                         >
                           <div>
                             <div
